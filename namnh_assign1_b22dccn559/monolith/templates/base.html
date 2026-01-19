@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Store - Monolithic</title>
+    <style>
+        nav { background: #333; padding: 10px; color: white; }
+        nav a { color: white; margin-right: 15px; text-decoration: none; }
+        .container { padding: 20px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'book_list' %}"><b>Trang chủ (Sách)</b></a>
+        <a href="{% url 'view_cart' %}">Giỏ hàng</a>
+        {% if user.is_authenticated %}
+            <span>Chào, {{ user.username }}</span>
+            <form action="{% url 'logout' %}" method="post" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit">Đăng xuất</button>
+            </form>
+        {% else %}
+            <a href="{% url 'login' %}">Đăng nhập</a>
+            <a href="{% url 'signup' %}">Đăng ký</a>
+        {% endif %}
+    </nav>
+    <div class="container">
+        {% block content %}
+        {% endblock %}
+    </div>
+</body>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f5f6f7;
+    }
+
+    .page-title {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .book-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+    }
+
+    .book-item {
+        background: #ffffff;
+        padding: 16px;
+        width: 220px;
+        border-radius: 6px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .book-item h3 {
+        margin-top: 0;
+        margin-bottom: 8px;
+    }
+
+    .book-item p {
+        margin: 4px 0;
+        color: #555;
+        font-size: 14px;
+    }
+
+    .btn {
+        display: inline-block;
+        margin-top: 10px;
+        padding: 8px 12px;
+        background-color: #4CAF50;
+        color: white;
+        text-decoration: none;
+        border-radius: 4px;
+        font-size: 14px;
+    }
+
+    .btn:hover {
+        background-color: #43a047;
+    }
+</style>
+
+</html>
+

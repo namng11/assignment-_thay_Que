@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Danh mục sách (Version B - Clean Architecture)</h2>
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+    {% for book in books %}
+    <div style="border: 1px solid #ddd; padding: 15px; border-radius: 8px;">
+        <h3>{{ book.title }}</h3>
+        <p>Tác giả: {{ book.author }}</p>
+        <p>Giá: <strong>{{ book.price }}$</strong></p>
+        <a href="{% url 'add_to_cart' book_id=book.id %}" 
+        style="background-color: #28a745; color: white; padding: 8px 15px; text-decoration: none; border-radius: 4px;">
+        Thêm vào giỏ
+        </a>    
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

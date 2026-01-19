@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="page-title">Danh mục sách</h2>
+
+<div class="book-list">
+    {% for book in books %}
+        <div class="book-item">
+            <h3>{{ book.title }}</h3>
+            <p>Tác giả: {{ book.author }}</p>
+            <p>Giá: <strong>{{ book.price }}$</strong></p>
+            <p>Kho: {{ book.stock }}</p>
+
+            <a class="btn" href="{% url 'add_to_cart' book.id %}">
+                Thêm vào giỏ hàng
+            </a>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

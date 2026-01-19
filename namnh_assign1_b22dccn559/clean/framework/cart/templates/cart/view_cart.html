@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Giỏ hàng của bạn</h2>
+<table style="width: 100%; border-collapse: collapse;">
+    <thead>
+        <tr style="background-color: #f8f9fa;">
+            <th style="padding: 10px; border: 1px solid #dee2e6;">Sản phẩm</th>
+            <th style="padding: 10px; border: 1px solid #dee2e6;">Số lượng</th>
+            <th style="padding: 10px; border: 1px solid #dee2e6;">Đơn giá</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in items %}
+        <tr>
+            <td style="padding: 10px; border: 1px solid #dee2e6;">{{ item.book.title }}</td>
+            <td style="padding: 10px; border: 1px solid #dee2e6;">{{ item.quantity }}</td>
+            <td style="padding: 10px; border: 1px solid #dee2e6;">{{ item.book.price }}$</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="3" style="text-align: center; padding: 20px;">Giỏ hàng trống.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<br>
+<a href="{% url 'book_list' %}">← Tiếp tục mua sắm</a>
+{% endblock %}
